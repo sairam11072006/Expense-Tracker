@@ -1,0 +1,239 @@
+.settings-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.settings-header {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.settings-header h1 {
+    color: rgb(88, 88, 230);
+    margin: 0;
+}
+
+.settings-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.settings-section h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-item {
+    margin-bottom: 20px;
+}
+
+.settings-item label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.settings-item input[type="text"],
+.settings-item input[type="number"],
+.settings-item select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+}
+
+.settings-item input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.settings-item .help-text {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.category-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.category-input-group input {
+    flex: 1;
+}
+
+.categories-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.category-tag {
+    background-color: rgb(88, 88, 230);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.category-tag .remove-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0;
+    font-size: 16px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.category-tag .remove-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.save-btn,
+.add-btn,
+.export-btn,
+.import-btn {
+    padding: 10px 20px;
+    background-color: rgb(88, 88, 230);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.save-btn:hover,
+.add-btn:hover {
+    background-color: rgb(70, 70, 200);
+}
+
+.export-btn,
+.import-btn {
+    background-color: #22C55E;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.export-btn:hover,
+.import-btn:hover {
+    background-color: #16a34a;
+}
+
+.danger-zone {
+    border: 2px solid #EF4444;
+}
+
+.danger-zone h2 {
+    color: #EF4444;
+}
+
+.warning-text {
+    color: #EF4444;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.danger-btn {
+    padding: 12px 24px;
+    background-color: #EF4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.danger-btn:hover {
+    background-color: #dc2626;
+}
+
+.clear-categories-btn {
+    padding: 10px 20px;
+    background-color: #F97316;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    display: none; /* Hidden by default, shown when custom categories exist */
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.clear-categories-btn:hover {
+    background-color: #ea580c;
+}
+
+.message {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: slideIn 0.3s ease-out;
+}
+
+.message.success {
+    background-color: #22C55E;
+    color: white;
+    display: block;
+}
+
+.message.error {
+    background-color: #EF4444;
+    color: white;
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

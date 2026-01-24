@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Expenses Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1>Expense Tracker</h1>
+            <ul>
+                <li><a href="Home.html">Dashboard</a></li>
+                <li><a href="expenses.html">Add Expenses</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+            <a href="#" id="authLink">
+                <h2 id="login">Log In</h2>
+            </a>
+            <div class="menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="settings-container">
+            <div class="settings-header">
+                <h1><i class="fa-solid fa-gear"></i> Settings</h1>
+            </div>
+
+            <!-- Currency Settings -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-dollar-sign" id="currencyIcon"></i> Currency Settings</h2>
+                <div class="settings-item">
+                    <label for="currency">Currency Symbol:</label>
+                    <select id="currency">
+                        <option value="$">$ (USD)</option>
+                        <option value="€">€ (EUR)</option>
+                        <option value="£">£ (GBP)</option>
+                        <option value="₹">₹ (INR)</option>
+                        <option value="¥">¥ (JPY)</option>
+                        <option value="₽">₽ (RUB)</option>
+                    </select>
+                </div>
+                <button class="save-btn" id="saveCurrency">Save Currency</button>
+            </div>
+
+            <!-- Income Settings -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-money-bill-wave"></i> Income Settings</h2>
+                <div class="settings-item">
+                    <label for="totalIncome">Total Monthly Income:</label>
+                    <input type="number" id="totalIncome" placeholder="Enter monthly income" min="0" step="100">
+                    <p class="help-text">Set your monthly income to track your remaining balance accurately.</p>
+                </div>
+                <button class="save-btn" id="saveIncome">Save Income</button>
+            </div>
+
+            <!-- Budget Settings -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-wallet"></i> Budget Settings</h2>
+                <div class="settings-item">
+                    <label for="monthlyBudget">Monthly Budget Limit:</label>
+                    <input type="number" id="monthlyBudget" placeholder="Enter monthly budget" min="0" step="100">
+                </div>
+                <div class="settings-item">
+                    <label>
+                        <input type="checkbox" id="budgetAlert"> Enable budget alerts
+                    </label>
+                </div>
+                <button class="save-btn" id="saveBudget">Save Budget</button>
+            </div>
+
+            <!-- Category Management -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-tags"></i> Category Management</h2>
+                <div class="settings-item">
+                    <label for="newCategory">Add New Category:</label>
+                    <div class="category-input-group">
+                        <input type="text" id="newCategory" placeholder="Category name">
+                        <button class="add-btn" id="addCategory">Add</button>
+                    </div>
+                </div>
+                <div class="settings-item">
+                    <label>Existing Categories:</label>
+                    <div id="categoriesList" class="categories-list"></div>
+                </div>
+                <div class="settings-item">
+                    <button class="clear-categories-btn" id="clearAllCategories">
+                        <i class="fa-solid fa-trash"></i> Clear All Custom Categories
+                    </button>
+                </div>
+            </div>
+
+            <!-- Data Management -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-database"></i> Data Management</h2>
+                <div class="settings-item">
+                    <button class="export-btn" id="exportData">
+                        <i class="fa-solid fa-download"></i> Export Data (JSON)
+                    </button>
+                    <button class="export-btn" id="exportCSV">
+                        <i class="fa-solid fa-file-csv"></i> Export Data (CSV)
+                    </button>
+                </div>
+                <div class="settings-item">
+                    <button class="import-btn" id="importData">
+                        <i class="fa-solid fa-upload"></i> Import Data (JSON)
+                    </button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-section danger-zone">
+                <h2><i class="fa-solid fa-exclamation-triangle"></i> Danger Zone</h2>
+                <div class="settings-item">
+                    <p class="warning-text">Warning: These actions cannot be undone!</p>
+                    <button class="danger-btn" id="clearAllData">
+                        <i class="fa-solid fa-trash"></i> Clear All Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success/Error Messages -->
+            <div id="message" class="message"></div>
+        </div>
+    </main>
+    <script src="auth.js"></script>
+    <script src="settings.js"></script>
+</body>
+
+</html>
